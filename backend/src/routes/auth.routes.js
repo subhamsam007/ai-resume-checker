@@ -12,4 +12,11 @@ const authRouter = Router()
  */
 authRouter.post("/register", authController.registerUserController) // it is used to define a POST route for user registration. When a POST request is made to /api/auth/register, the registerUserController function from the auth controller will be executed to handle the request.
 
+/**
+ * @route POST api/auth/login
+ * @description login a user, expects email and password in the request body
+ * @access Public
+ */
+authRouter.post("/login", authController.loginUserController) // it is used to define a POST route for user login. When a POST request is made to /api/auth/login, the loginUserController function from the auth controller will be executed to handle the request.
+
 module.exports = authRouter
