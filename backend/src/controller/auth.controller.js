@@ -36,16 +36,18 @@ async function registerUserController(req, res) {
         }, process.env.JWT_SECRET,
          { expiresIn: "1d" })
 
+         res.cookie("token", token) // important to set the cookie in the response so that the client can store it and use it for subsequent requests.
          return res.status(201).json({
             message: "User registered successfully",
             user:{
                 username: user.username,
                 id: user._id,
-                email: ueser.email
+                email: user.email
             }
          })
 
     } catch (error) {
+        console.error("Registration failed:", error)
         return res.status(500).json({ message: "Internal server error" })
     }
 
