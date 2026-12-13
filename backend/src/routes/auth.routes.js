@@ -19,4 +19,19 @@ authRouter.post("/register", authController.registerUserController) // it is use
  */
 authRouter.post("/login", authController.loginUserController) // it is used to define a POST route for user login. When a POST request is made to /api/auth/login, the loginUserController function from the auth controller will be executed to handle the request.
 
+
+
+/**
+ * @route GET /api/auth/logout
+ * @description clear token from user cookie and add the token in blacklist
+ * @access public
+ */
+authRouter.get("/logout", authController.logoutUserController)
+
+
+
+
+
+
+
 module.exports = authRouter

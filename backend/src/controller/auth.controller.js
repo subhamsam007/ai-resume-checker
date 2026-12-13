@@ -2,6 +2,22 @@
 const userModel = require("../models/user.models")
 const jwt = require("jsonwebtoken") // Import the jsonwebtoken library to create and verify JWT tokens for user authentication.
 const  bcrypt = require("bcrypt") // Import the bcrypt library to securely hash and compare passwords for user authentication.
+const tokenBlacklistModel = require("../models/blacklist.model") // Import the tokenBlacklistModel to manage blacklisted tokens for user logout functionality.
+
+
+
+
+
+// ------------------------------(api auth logic start)-------------------------------------------------
+
+
+
+
+
+
+
+
+
 
 /** it is used to register a new user in the database
  * @name registerUserController
@@ -21,7 +37,7 @@ async function registerUserController(req, res) {
             $or:[{ email: email }, { username: username }] // it is used to check if the user already exists in the database by checking the email and username
         })
         if(isUserAlreadyExist){
-            return res.status(400).json({ message: "User already exists" })
+            return res.status(400).json({ message: "User already exists with this email and username" })
         }
 
            const hash = await bcrypt.hash(password, 10) // Hash the password with a salt round of 10 for security.
@@ -99,8 +115,37 @@ async function loginUserController(req, res) {
 }
 
 
+
+
+/**
+ * @name logoutUserController
+ * @description clear token from user cookie and add the token in blacklist
+ * @access public
+ */
+async function logoutUserController(req, res) {
+    const token = req.cookies.token
+
+    if (token) {
+        await tokenBlacklistModel.create({ token })
+    }
+
+    res.clearCookie("token")
+
+    res.status(200).json({
+        message: "User logged out successfully"
+    })
+}
+
+
+
+
+
+
+
+
+
 module.exports = { 
     registerUserController, // export it to use in auth.routes .js 
-    loginUserController // export it to use in auth.routes .js
-
+    loginUserController, // export it to use in auth.routes .js
+    logoutUserController // export it to use in auth.routes .js
  }
