@@ -1,0 +1,48 @@
+.login-page {
+
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+
+  .login-container {
+    width: 50%;
+    padding: 40px;
+
+    h1 {
+      font-size: 36px;
+      color: #111827;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+
+      label {
+        font-weight: 600;
+      }
+
+      input {
+        padding: 12px;
+        border: 1px solid #cbd0d9;
+        border-radius: 9px;
+        outline: none;
+
+        &:focus {
+          border-color: #5145e5;
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #5145e5;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+  }
+}
