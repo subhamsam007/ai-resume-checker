@@ -4,9 +4,9 @@
 // Import the function that creates a browser-based router using the History API.
 import { createBrowserRouter } from "react-router";
 // Import the login page component shown at the /login address.
-import Login from "./features/auth/pages/Login";
+import Login from "../features/auth/pages/login.jsx";
 // Import the registration page component shown at the /register address.
-import Register from "./features/auth/pages/Register";
+import Register from "../features/auth/pages/register.jsx";
 
 // Create and export the application's router so other files can provide it to React.
 export const router = createBrowserRouter([
