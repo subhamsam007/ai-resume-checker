@@ -1,22 +1,39 @@
-import React from 'react'
-import "../pages/auth.scss"
+import { useState } from 'react'
 import { useNavigate, Link } from 'react-router'
+import { useAuth } from '../components/hooks/useauth'
 
-const register = () => {
+const Register = () => {
 
-     const navigate = useNavigate()
-      const handleSubmit = async (e) => {
-            e.preventDefault()
-            await handleLogin({email,password})
-            navigate('/')
-        }
+    const navigate = useNavigate()
+    const [ username, setUsername ] = useState("")
+    const [ email, setEmail ] = useState("")
+    const [ password, setPassword ] = useState("")
+    const [ errorMessage, setErrorMessage ] = useState("")
+
+    const {loading,handleRegister} = useAuth()
     
-  return (
-   <main>
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        setErrorMessage("")
+        try {
+            const user = await handleRegister({username,email,password})
+            if (user) navigate("/")
+        } catch (error) {
+            setErrorMessage(error.response?.data?.message || "Unable to register. Please try again.")
+        }
+    }
+
+    if(loading){
+        return (<main role="status" aria-live="polite"><h1>Loading.......</h1></main>)
+    }
+
+    return (
+        <main>
             <div className="form-container">
                 <h1>Register</h1>
 
                 <form onSubmit={handleSubmit}>
+                    {errorMessage && <p role="alert">{errorMessage}</p>}
 
                     <div className="input-group">
                         <label htmlFor="username">Username</label>
@@ -43,8 +60,8 @@ const register = () => {
 
                 <p>Already have an account? <Link to={"/login"} >Login</Link> </p>
             </div>
-        </main>             
-  )
+        </main>
+    )
 }
 
-export default register
+export default Register

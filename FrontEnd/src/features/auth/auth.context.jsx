@@ -1,33 +1,56 @@
-// Purpose: Share authentication state across React components without passing it through every component.
-// Wrap the app in AuthProvider so child components can read or update the current user and loading status.
+// Purpose: Share authentication state with components throughout the React app.
+// Import the tools for creating context and storing component state.
+import { useEffect, useState } from "react";
+import { AuthContext } from "./auth-context.js";
+import { getMe } from "./services/auth.api";
 
-// Import React's context feature for sharing values and state for storing those values.
-import { createContext,useState } from "react";
-
-
-// Create a context that components can use to access shared authentication data.
-export const AuthContext = createContext()
-
-
-// Define a provider component that makes authentication state available to its child components.
+// Define a provider component that makes authentication state available to its children.
 export const AuthProvider = ({ children }) => { 
 
-    // Store the signed-in user; null means that no user is currently set.
+    // Store the signed-in user's information, or null when no user is signed in.
     const [user, setUser] = useState(null)
-    // Track whether authentication information is still being loaded.
+    // Track whether an authentication-related operation or initial user lookup is running.
     const [loading, setLoading] = useState(true)
 
-    
+    useEffect(() => {
+        let isMounted = true;
 
+        const restoreSession = async () => {
+            try {
+                const data = await getMe();
+                if (isMounted) {
+                    setUser(data.user);
+                }
+            } catch (error) {
+                if (isMounted) {
+                    setUser(null);
+                    if (error.response?.status !== 401) {
+                        console.error("Unable to restore the authentication session.", error);
+                    }
+                }
+            } finally {
+                if (isMounted) {
+                    setLoading(false);
+                }
+            }
+        };
 
-    // Return the context provider that shares the state with everything rendered inside it.
+        restoreSession();
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+    // Return the provider that shares these state values and update functions.
     return (
-        // Provide the user and loading state, along with their setter functions, to context consumers.
+        // Make user and loading state available to any descendant using AuthContext.
         <AuthContext.Provider value={{user,setUser,loading,setLoading}} >
-            {/* Render the components nested inside AuthProvider so they can access the shared context. */}
+            {/* Render the components wrapped by this provider. */}
             {children}
+        {/* Close the context provider after rendering its children. */}
         </AuthContext.Provider>
     )
 
     
+// Close the AuthProvider component definition.
 }

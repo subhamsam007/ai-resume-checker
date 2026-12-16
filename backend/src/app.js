@@ -1,12 +1,20 @@
 const express = require("express")
 const authRouter = require("./routes/auth.routes")
 const cookieParser = require("cookie-parser") // it is used to parse the cookies attached to the client request object. It allows you to access and manipulate cookies in your Express application, making it easier to work with user sessions and authentication.
+const  cors = require("cors")
+
+
 
 
 const app = express()
 
 app.use(express.json())
 app.use(cookieParser())
+
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}))
 
 // Show a simple homepage because this project currently contains a backend, not a separate frontend.
 app.get("/", (req, res) => {

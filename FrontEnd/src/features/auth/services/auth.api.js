@@ -17,26 +17,10 @@ const api = axios.create({
 
 // Register a new user using their username, email, and password.
 export async function register({ username, email, password }) {
-
-    // Handle a successful request or any error raised while registering.
-    try {
-        // Send the registration details to the backend registration endpoint.
-        const response = await api.post('/api/auth/register', {
-            // Include the user's name, email address, and password in the request body.
-            username, email, password
-        })
-
-        // Return the backend's response data to the component that called this function.
-        return response.data
-
-    // Handle errors from the registration request.
-    } catch (err) {
-
-        // Print the error to the browser console to help with debugging.
-        console.log(err)
-
-    }
-
+    const response = await api.post('/api/auth/register', {
+        username, email, password
+    })
+    return response.data
 }
 
 
@@ -44,63 +28,23 @@ export async function register({ username, email, password }) {
 
 // Log in an existing user using their email address and password.
 export async function login({ email, password }) {
-
-    // Handle a successful request or any error raised while logging in.
-    try {
-
-        // Send the login details to the backend login endpoint.
-        const response = await api.post("/api/auth/login", {
-            // Include the user's email address and password in the request body.
-            email, password
-        })
-
-        // Return the backend's response data to the component that called this function.
-        return response.data
-
-    // Handle errors from the login request.
-    } catch (err) {
-        // Print the error to the browser console to help with debugging.
-        console.log(err)
-    }
-
+    const response = await api.post("/api/auth/login", {
+        email, password
+    })
+    return response.data
 }
 
 
 // Log out the current user by calling the backend logout endpoint.
 export async function logout() {
-    // Handle a successful request or any error raised while logging out.
-    try {
-
-        // Send a request to the backend logout endpoint.
-        const response = await api.get("/api/auth/logout")
-
-        // Return the backend's response data to the component that called this function.
-        return response.data
-
-    // Catch logout request errors; this empty block currently ignores those errors.
-    } catch (err) {
-
-    }
+    const response = await api.get("/api/auth/logout")
+    return response.data
 }
 
 
 
 // Request the details of the currently authenticated user from the backend.
 export async function getMe() {
-
-    // Handle a successful request or any error raised while fetching the user.
-    try {
-
-        // Call the protected endpoint that returns the current user's details.
-        const response = await api.get("/api/auth/get-me")
-
-        // Return the backend's response data to the component that called this function.
-        return response.data
-
-    // Handle errors from the current-user request.
-    } catch (err) {
-        // Print the error to the browser console to help with debugging.
-        console.log(err)
-    }
-
+    const response = await api.get("/api/auth/get-me")
+    return response.data
 }

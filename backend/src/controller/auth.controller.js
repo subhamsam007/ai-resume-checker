@@ -48,7 +48,7 @@ async function registerUserController(req, res) {
             password: hash
         })
         const token = jwt.sign({
-            userId: user._id
+            id: user._id
         }, process.env.JWT_SECRET,
          { expiresIn: "1d" })
 
@@ -145,8 +145,16 @@ async function logoutUserController(req, res) {
  */
 async function getMeController(req, res) {
 
-    const user = await userModel.findById(req.user.id)
+    // Accept userId for tokens issued by earlier versions of registration.
+    const userId = req.user.id || req.user.userId
+    if (!userId) {
+        return res.status(401).json({ message: "Invalid authentication token." })
+    }
 
+    const user = await userModel.findById(userId)
+    if (!user) {
+        return res.status(401).json({ message: "User not found. Please log in again." })
+    }
 
 
     res.status(200).json({
