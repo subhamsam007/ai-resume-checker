@@ -2,7 +2,7 @@ require("dotenv").config()
  // for the .env file
 const app = require("./src/app")
 const connectToDatabase = require("./src/config/Database")
-const ans = require("./src/services/ai.service")
+// const ans = require("./src/services/ai.service") 
 
 
 
@@ -10,7 +10,7 @@ const ans = require("./src/services/ai.service")
 
 
 
-ans()
+// ans()
 connectToDatabase()
 
 
