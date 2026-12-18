@@ -3,6 +3,11 @@ require("dotenv").config()
 const app = require("./src/app")
 const connectToDatabase = require("./src/config/Database")
 // const ans = require("./src/services/ai.service") 
+// const { generateInterviewReport } = require("./src/services/ai.service")
+// const  {resume, selfDescription, jobDescription} = require("./src/services/temp")
+
+
+// generateInterviewReport({ resume, selfDescription, jobDescription });
 
 
 
