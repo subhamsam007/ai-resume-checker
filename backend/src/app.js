@@ -1,7 +1,14 @@
 const express = require("express")
-const authRouter = require("./routes/auth.routes")
+
 const cookieParser = require("cookie-parser") // it is used to parse the cookies attached to the client request object. It allows you to access and manipulate cookies in your Express application, making it easier to work with user sessions and authentication.
 const  cors = require("cors")
+
+// require for all routes
+const authRouter = require("./routes/auth.routes")
+
+const interviewRouter = require("./routes/interview.routes")
+
+
 
 
 
@@ -15,6 +22,8 @@ app.use(cors({
     origin: "http://localhost:5173",
     credentials: true
 }))
+
+app.use("/api/interview", interviewRouter) // Mount the interview endpoints under /api/interview.
 
 // Show a simple homepage because this project currently contains a backend, not a separate frontend.
 app.get("/", (req, res) => {
