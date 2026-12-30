@@ -7,7 +7,7 @@ LinkedIn: linkedin.com/in/ankursharma
 GitHub: github.com/ankursharma
 
 PROFESSIONAL SUMMARY
-MERN Stack Developer with 3+ years of experience building scalable web applications, RESTful APIs, and full-stack solutions.
+MERN Stack Developer building scalable web applications, RESTful APIs, and full-stack solutions.
 
 TECHNICAL SKILLS
 Languages: JavaScript, TypeScript
@@ -53,7 +53,6 @@ Responsibilities:
 - Participate in system design discussions.
 
 Required Skills:
-- 3+ years experience in backend development.
 - Strong knowledge of Node.js and asynchronous programming.
 - Experience with MongoDB and database optimization.
 - Understanding of caching strategies (Redis preferred).

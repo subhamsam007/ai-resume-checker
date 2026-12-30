@@ -1,4 +1,4 @@
-const { GoogleGenAI } = require("@google/genai");
+const { GoogleGenAI, ApiError } = require("@google/genai");
 
 const { z } = require("zod")
 const { zodToJsonSchema } = require("zod-to-json-schema")
@@ -52,14 +52,28 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
                         Job Description: ${jobDescription}
 `
 
-    const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
-        contents: prompt,
-        config: {
-            responseMimeType: "application/json",
-            responseSchema: zodToJsonSchema(interviewReportSchema),
+    const models = [ "gemini-3.1-flash-lite", "gemini-3.8-flash" ]
+    let response
+
+    for (const [ index, model ] of models.entries()) {
+        try {
+            response = await ai.models.generateContent({
+                model,
+                contents: prompt,
+                config: {
+                    responseMimeType: "application/json",
+                    responseSchema: zodToJsonSchema(interviewReportSchema),
+                }
+            })
+            break
+        } catch (error) {
+            if (!(error instanceof ApiError) || error.status !== 503 || index === models.length - 1) {
+                throw error
+            }
+
+            console.warn(`Gemini model ${model} is unavailable (503); trying ${models[index + 1]}.`)
         }
-    })
+    }
 
     return JSON.parse(response.text)
 

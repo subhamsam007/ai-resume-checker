@@ -5,7 +5,7 @@ const upload = require("../middlewares/file.middleware") // Import the file uplo
 
 
 
-const interviewRouter = express.Router()
+const  interviewRouter = express.Router()
 
 /**
  * @route POST /api/interview/
