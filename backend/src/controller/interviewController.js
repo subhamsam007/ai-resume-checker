@@ -1,7 +1,7 @@
 // multer is a middleware for handling multipart/form-data, which is primarily used for uploading files.
 
 const pdfParse = require("pdf-parse")
-const { generateInterviewReport, generateResumePdf } = require("../services/ai.service")
+const { generateInterviewReport, interviewReportSchema } = require("../services/ai.service")
 const interviewReportModel = require("../models/interviewReport.model")
 
 
@@ -36,13 +36,20 @@ async function generateInterViewReportController(req, res) {
         selfDescription,
         jobDescription: jobDescriptionText
     })
+    const validation = interviewReportSchema.safeParse(interViewReportByAi)
+    if (!validation.success) {
+        return res.status(502).json({
+            message: "The AI provider returned an invalid interview report structure. Please try again."
+        })
+    }
 
+    const report = validation.data
     const interviewReport = await interviewReportModel.create({
         user: req.user.id,
         resume: resumeContent.text,
         selfDescription,
         jobDescription: jobDescriptionText,
-        ...interViewReportByAi,
+        ...report,
         title: jobTitle
     })
 
