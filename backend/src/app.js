@@ -5,7 +5,6 @@ const  cors = require("cors")
 
 // require for all routes
 const authRouter = require("./routes/auth.routes")
-
 const interviewRouter = require("./routes/interview.routes")
 
 
@@ -22,6 +21,7 @@ app.use(cors({
     origin: "http://localhost:5173",
     credentials: true
 }))
+app.use("/api/auth", authRouter) // Mount the authentication endpoints under /api/auth.
 
 app.use("/api/interview", interviewRouter) // Mount the interview endpoints under /api/interview.
 
